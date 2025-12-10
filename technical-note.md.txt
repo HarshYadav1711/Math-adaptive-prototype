@@ -1,0 +1,65 @@
+Math Adventures — Technical Note
+--------------------------------
+
+Goal
+Build a minimal adaptive math learning prototype for children (ages 5–10)
+that adjusts puzzle difficulty based on performance. The emphasis is on the
+adaptive logic.
+
+Architecture / Flow
+1. Main CLI (src/main.py): interaction loop that presents puzzles, collects
+   responses, logs attempts, and requests the adaptive engine for the next level.
+2. Puzzle Generator (src/puzzle_generator.py): creates random problems for
+   Easy / Medium / Hard with simple configured ranges and operations.
+3. Tracker (src/tracker.py): logs attempts (prompt, solution, response, correct,
+   response_time, difficulty) and provides session statistics (accuracy, avg time,
+   recent stats).
+4. Adaptive Engine (src/adaptive_engine.py): decides next difficulty using:
+   - Rule-based logic (default)
+   - Online ML (optional) — an SGD logistic classifier updated incrementally.
+
+Adaptive Logic
+Rule-based approach (default):
+- Track the last 3 attempts. If learner answered last 3 correctly and average
+  time is faster than difficulty-specific threshold → increase difficulty.
+- If learner got ≤ 1 correct in last 3 or avg time is high → decrease difficulty.
+- Else maintain current difficulty.
+Rationale: For small-sample, deterministic behaviour is interpretable, robust,
+and easy to justify to stakeholders and parents. This meets the goal of
+keeping the learner in an optimal challenge zone with predictable transitions.
+
+ML-driven (optional):
+- Simple online classifier (SGDClassifier) predicts change ∈ {-1,0,1} (down,
+  same, up) based on features: recent accuracy (last 5), recent avg time,
+  and current difficulty index.
+- The model is updated via partial_fit with labels derived from rule-based
+  decisions (bootstrap) or eventually from collected teacher-labeled data.
+- Benefit: can capture subtle patterns and tune sensitivity; drawback: needs
+  data and monitoring for drift.
+
+Key metrics tracked & how they influence difficulty
+- Correctness per question (binary): primary indicator.
+- Response time: longer times suggest higher cognitive load; used to moderate
+  difficulty changes (prevents increasing difficulty when accuracy is high but speed is low).
+- Recent-window metrics: decisions are based on short windows (3–5 items)
+  to adapt quickly but avoid overreacting to single outliers.
+
+Why this approach?
+- Rule-based logic is transparent and works well for few examples (children).
+- Online-ML is provided as an optional enhancement that can be trained with
+  real data later. For an internship proof-of-concept, a hybrid approach (rules +
+  bootstrapped ML) demonstrates understanding of both interpretable heuristics
+  and incremental ML.
+
+Future + Scaling
+- Collect real student logs (anonymized) to train ML models more robustly.
+- Add per-concept difficulty (addition vs fractions) and student profiles.
+- Handle noisy/guessing by smoothing metrics and using longer windows, and
+  include attention checks.
+- For other topics, change the puzzle generator and adjust difficulty schemata; the
+  same tracker/engine architecture applies.
+
+Files included:
+- src/ (main.py, puzzle_generator.py, tracker.py, adaptive_engine.py)
+- requirements.txt
+- README.md

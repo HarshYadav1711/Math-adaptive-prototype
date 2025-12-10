@@ -1,0 +1,37 @@
+Welcome Ali — starting at Easy difficulty. Mode: rule.
+
+[1/10] Difficulty: Easy
+7 + 2 = ? 
+> 9
+✅ Correct!
+Response time: 3.24s
+
+[2/10] Difficulty: Easy
+5 - 1 = ?
+> 4
+✅ Correct!
+Response time: 4.11s
+→ Difficulty changed: Easy -> Medium
+
+[3/10] Difficulty: Medium
+3 * 6 = ?
+> 18
+✅ Correct!
+Response time: 6.02s
+→ Difficulty changed: Medium -> Hard
+
+[4/10] Difficulty: Hard
+20 / 4 = ? (round to 2 decimals)
+> 5
+✅ Correct!
+Response time: 8.43s
+
+...
+
+=== Session Summary ===
+Learner: Ali
+Accuracy: 90.0%
+Avg response time: 6.50s
+Difficulty transitions: ['Easy','Easy','Medium','Hard',...]
+Recommended next level: Hard
+Saved logs: runs/Ali_session_1702200000.json and runs/Ali_session_1702200000.csv

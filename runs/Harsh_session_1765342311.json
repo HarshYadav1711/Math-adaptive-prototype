@@ -1,0 +1,92 @@
+[
+  {
+    "prompt": "2 + 6 = ?",
+    "solution": 8,
+    "response": "8",
+    "correct": true,
+    "response_time": 6.92,
+    "difficulty": "Easy",
+    "timestamp": 1765342224.3773978
+  },
+  {
+    "prompt": "1 + 4 = ?",
+    "solution": 5,
+    "response": "5",
+    "correct": true,
+    "response_time": 6.68,
+    "difficulty": "Easy",
+    "timestamp": 1765342231.059207
+  },
+  {
+    "prompt": "9 + 4 = ?",
+    "solution": 13,
+    "response": "13",
+    "correct": true,
+    "response_time": 4.09,
+    "difficulty": "Easy",
+    "timestamp": 1765342235.1457736
+  },
+  {
+    "prompt": "6 * 4 = ?",
+    "solution": 24,
+    "response": "24",
+    "correct": true,
+    "response_time": 4.99,
+    "difficulty": "Medium",
+    "timestamp": 1765342240.2851763
+  },
+  {
+    "prompt": "624 / 39 = ? (round to 2 decimals)",
+    "solution": 16.0,
+    "response": "16",
+    "correct": true,
+    "response_time": 24.48,
+    "difficulty": "Hard",
+    "timestamp": 1765342264.7609334
+  },
+  {
+    "prompt": "36 - 32 = ?",
+    "solution": 4,
+    "response": "4",
+    "correct": true,
+    "response_time": 7.87,
+    "difficulty": "Hard",
+    "timestamp": 1765342272.6313355
+  },
+  {
+    "prompt": "18 + 13 = ?",
+    "solution": 31,
+    "response": "31",
+    "correct": true,
+    "response_time": 13.27,
+    "difficulty": "Hard",
+    "timestamp": 1765342285.8981
+  },
+  {
+    "prompt": "16 - 2 = ?",
+    "solution": 14,
+    "response": "14",
+    "correct": true,
+    "response_time": 6.96,
+    "difficulty": "Hard",
+    "timestamp": 1765342292.8590195
+  },
+  {
+    "prompt": "539 / 49 = ? (round to 2 decimals)",
+    "solution": 11.0,
+    "response": "11",
+    "correct": true,
+    "response_time": 9.85,
+    "difficulty": "Hard",
+    "timestamp": 1765342302.705655
+  },
+  {
+    "prompt": "32 * 5 = ?",
+    "solution": 160,
+    "response": "160",
+    "correct": true,
+    "response_time": 8.38,
+    "difficulty": "Hard",
+    "timestamp": 1765342311.0877893
+  }
+]
